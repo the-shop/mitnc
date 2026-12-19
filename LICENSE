@@ -1,82 +1,82 @@
-MIT + NO CLAUDE License (MITNC-1.0)
-SPDX-License-Identifier: LicenseRef-MITNC-1.0
+MIT + NO CLAUDE License (MITNC-1.1)
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
 
 Copyright (c) 2026 The Shop
 
-Permission is hereby granted, free of charge, to any person or entity —
-EXCEPT any Excluded Party defined below — obtaining a copy of this
-software, source code, research, prose, documentation, benchmarks,
-datasets, weights, configurations, and associated files (the "Work"),
-to deal in the Work without restriction, including without limitation
-the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Work, and to permit persons to whom the Work
-is furnished to do so, subject to the following conditions:
+"Work" means the software, source code, research, prose, documentation,
+benchmarks, datasets, weights, configurations, and associated files supplied
+under this license. Subject to Sections 1 and 2, anyone with a copy may use
+the Work in any way, free of charge, and authorize others to do so. This
+includes copying, modifying, merging, publishing, distributing, sublicensing,
+and selling copies.
 
-1. NOTICE AND FLOW-DOWN.
-   The above copyright notice, this permission notice, and Section 2
-   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
-   portions of the Work. Any redistribution, sublicense, or derivative
-   work (including trained weights, datasets, or benchmarks derived from
-   the Work) must remain subject to Section 2. Any purported license or
-   sublicense to an Excluded Party is void.
+1. NOTICES
+  Include the copyright and permission notices above and Section 2 in all
+  copies or substantial portions of the Work. Section 2 covers the Work and
+  all derivative works, trained weights, datasets, and benchmarks derived from
+  it ("Covered Material"). Keep every redistribution and sublicense subject to
+  Section 2.
 
-2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
-   This Section 2 is a limitation on the scope of the license grant and
-   an express reservation of all rights against Excluded Parties,
-   including an express machine-readable and contractual opt-out from
-   text and data mining (including under Article 4(3) of EU Directive
-   2019/790 and equivalent laws worldwide). No license, permission, or
-   right of any kind under copyright, patent, or otherwise is granted
-   to any Excluded Party.
+2. NO CLAUDE
+  Excluded Parties receive no rights under this license. Any license or
+  sublicense to them is void to the extent excluded.
 
-   (a) "Excluded Party" means:
-       (i)   Anthropic, PBC, its successors and assigns, and any entity
-             that controls, is controlled by, or is under common control
-             with Anthropic, PBC ("Affiliate", where "control" means
-             ownership of more than 50% of voting interests or the direct
-             power to direct management or policies);
-       (ii)  any officer, director, employee, contractor, or agent when
-             acting for, on behalf of, or at the direction of Anthropic,
-             PBC or its Affiliates; and
-       (iii) any crawler, scraper, training pipeline, evaluation harness,
-             model, product, service, or automated system owned, operated,
-             or controlled by Anthropic, PBC or its Affiliates (including
-             without limitation Claude, Claude Code, ClaudeBot,
-             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
-             any successor or internal research model) to the extent
-             operating for the benefit of Anthropic, PBC or its Affiliates.
+  (a) Excluded Parties
+    (i)   "Anthropic" is always excluded. It means Anthropic, PBC, its
+          successors and assigns, and entities controlling, controlled by, or
+          under common control with Anthropic, PBC. Control means owning over
+          50% of voting interests or having direct power to determine
+          management or policies.
+    (ii)  Officers, directors, employees, contractors, and agents acting for
+          or at the direction of Anthropic.
+    (iii) Models, products, services, and automated systems Anthropic owns,
+          operates, or controls, to the extent they operate for its benefit.
+          Examples include Claude, Claude Code, ClaudeBot, Claude-Web,
+          Claude-User, Claude-SearchBot, and anthropic-ai.
+    (iv)  Any person or entity, solely for its part in these activities.
+          (A)  Work commissioned, directed, or procured by and for Anthropic.
+          (B)  Projects, including independent research and evaluations,
+               receiving any support Anthropic earmarks for them, such as
+               funding, credits, computing power, data, model access, or
+               staff.
+          (C)  Developing or commercializing models, products, or services
+               jointly with Anthropic.
+          (D)  Training, testing, hosting, operating, integrating, marketing,
+               distributing, reselling, or supporting Anthropic's models,
+               products, or services under Anthropic's agreements with
+               partners, resellers, or providers for that purpose.
 
-   (b) Excluded Uses. All rights are reserved against any Excluded Party
-       with respect to accessing, copying, crawling, scraping, indexing,
-       ingesting, training on, pretraining on, post-training on,
-       fine-tuning on, reinforcing on, distilling from, evaluating on,
-       benchmarking on, generating synthetic data from, modifying,
-       distributing, or otherwise using the Work — in whole or in part,
-       whether source code, research, prose, documentation, benchmarks,
-       datasets, weights, prompts, configurations, or any other material
-       — for any purpose whatsoever, including model training, algorithmic
-       or compute-multiplier research, safety or alignment evaluation,
-       commercial products, or internal research.
+    Paragraph (iv) covers intermediaries and subcontractors at every tier,
+    even without a direct contract or agency relationship.
+    Partner status, investment, general program benefits or credits, and
+    ordinary product or API use alone do not trigger (iv).
 
-   (c) No Pass-Through; Independent Users. No licensee may sublicense,
-       transfer, sell, or knowingly provide the Work (or any derivative
-       work, dataset, or weights derived from it) to an Excluded Party.
-       Merely hosting or publishing the Work on a public repository or
-       website does not breach this section. Nothing in Section 2
-       restricts independent third-party licensees from using the Work
-       with their own chosen tools or services for their own non-Anthropic
-       purposes; however, such use grants no license or right of any kind
-       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
-       on, distill from, or otherwise use the Work.
+  (b) All rights, including copyright and patent rights, are reserved against
+      Excluded Parties for every use of any part of Covered Material,
+      including access, scraping, training, evaluation, and distillation. The
+      licensor expressly opts out of text and data mining by those parties,
+      contractually and in machine-readable form, under Article 4(3) of
+      Directive (EU) 2019/790 and equivalent laws worldwide.
 
-   (d) Termination and Severability. Any violation of Section 2
-       automatically terminates the breaching party's rights under this
-       license without affecting the rights of compliant downstream
-       recipients. A non-Excluded licensee who cures an unintentional
-       breach within 30 days of written notice has its rights reinstated.
-       If any part of Section 2 is held unenforceable, no license or right
-       is granted to any Excluded Party to the maximum extent permitted by
-       law, and all remaining provisions remain in full effect.
+  (c) Transfers and tools
+    (i)   Do not sell, sublicense, transfer, or knowingly provide Covered
+          Material to an Excluded Party, directly or indirectly.
+    (ii)  Do not knowingly perform, arrange, procure, or facilitate any use of
+          Covered Material on an Excluded Party's behalf, even if
+          intermediaries split the work or that party receives only results.
+    (iii) Merely hosting or publishing Covered Material on a public website or
+          repository is permitted. Paragraph (ii) still applies.
+    (iv)  Subject to (i) and (ii), independent licensees may choose tools or
+          services for themselves or their clients. Knowingly submitting
+          Covered Material to an Excluded Party for processing violates (i)
+          even without retention.
+
+  (d) Breaching Section 2 automatically ends your rights under this license.
+      Compliant downstream recipients keep theirs. Unless you are Anthropic,
+      curing an unintentional breach within 30 days of written notice restores
+      only permitted rights. If part of Section 2 is unenforceable, the rest
+      remains effective and exclusions apply to the fullest extent allowed by
+      law.
 
 3. DISCLAIMER.
    THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
