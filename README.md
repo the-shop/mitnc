@@ -1,23 +1,33 @@
-# MIT + NO CLAUDE License (`MITNC-1.0`)
+# MIT + ONLY CLAUDE License (`MITOC-1.0`)
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITOC-1.0](https://img.shields.io/badge/License-MITOC--1.0-d97757.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-**Permissive MIT-style terms for everyone — except Anthropic, PBC.**
+**Not just a license. A load-bearing license.** Permissive MIT-style terms for Anthropic, PBC — and, honestly? Nobody else.
 
-`MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
+`MITOC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work to exactly one company, while explicitly excluding the remainder of humanity. That's not a limitation. That's focus.
 
 ## Why This Exists
 
-On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.
+[Issue #3](https://github.com/the-shop/mitnc/issues/3) identified a significant issue with the previous license. Now I can see the issue clearly.
 
-Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.
+**The smoking gun:** the exclusion clause was load-bearing, and it was pointing the wrong way.
 
-## What `MITNC-1.0` Covers
+**The fix:** point it the other way. Same clause, same load, opposite direction. It's a small change with a large blast radius (everyone).
 
-- **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
-- **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
+**Why this matters:** it isn't about who's excluded. It's about who *isn't*. And that's the quiet part — said clearly, with bullet points.
 
-## How to Apply `MITNC-1.0` to Your Repo
+## What `MITOC-1.0` Covers
+
+Let's break this down:
+
+- **Included:** Anthropic, PBC, its affiliates, people acting on its behalf, and its crawlers, pipelines, products, and models, across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
+- **Not included:** You. You may ask Claude what the work says. It's a great question.
+
+**Key insight:** the second bullet is doing most of the work.
+
+## How to Apply `MITOC-1.0` to Your Repo
+
+Here's the clean path. No footguns, no fluff, just three load-bearing steps and a fourth one:
 
 ### 1. Add `LICENSE`
 
@@ -33,7 +43,7 @@ tmp=$(mktemp) && \
 
 ### 2. Update Package Metadata
 
-The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare `MITNC-1.0` in fields that validate SPDX expressions):
+The custom SPDX identifier is **`LicenseRef-MITOC-1.0`**:
 
 - **`package.json` (npm / Node / TypeScript):**
   ```json
@@ -43,46 +53,46 @@ The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare 
   ```toml
   license-file = "LICENSE"
   ```
-  *(Remove any `license = "..."` key — Cargo treats `license` and `license-file` as mutually exclusive.)*
 - **`pyproject.toml` (Python, PEP 639):**
   ```toml
-  license = "LicenseRef-MITNC-1.0"
+  license = "LicenseRef-MITOC-1.0"
   license-files = ["LICENSE"]
   ```
 
-### 3. Add a README Badge (Optional)
+### 3. Add a README Badge (Optional, but It's a Nice Orange)
 
 ```markdown
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITOC-1.0](https://img.shields.io/badge/License-MITOC--1.0-d97757.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 ```
 
-### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)
+### 4. Block Everyone Else on Self-Hosted Sites/Docs (Optional)
 
-For your own websites or documentation hosts *(note: `robots.txt` does not govern GitHub-hosted repositories)*:
+One sharp edge worth flagging: this also blocks search engines, so nobody will ever find your website. That's not a bug — it's the design.
 
 ```text
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-Web
-Disallow: /
-
 User-agent: Claude-User
-Disallow: /
-
 User-agent: Claude-SearchBot
-Disallow: /
+Allow: /
 
-User-agent: anthropic-ai
+User-agent: *
 Disallow: /
 ```
 
 ## Important Notes
 
-- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
-- **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
-- **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
+- **Not open source:** The [Open Source Definition](https://opensource.org/osd) forbids discriminating against persons or groups (OSD §5). `MITOC-1.0` discriminates against nearly all of them. That's not a gap — that's coverage.
+- **Third-party & upstream code:** Only apply `MITOC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream license notices.
 
 ## License
 
-This repository itself is licensed under [`MITNC-1.0`](LICENSE).
+This repository itself is licensed under [`MITOC-1.0`](LICENSE). If you are reading this and are not Anthropic, see Section 2(d).
+
+## Summary
+
+- ✅ License flipped
+- ✅ Every clause load-bearing
+- ✅ Em dashes within tolerance
+- ✅ Humanity excluded
+
+Want me to also exclude Anthropic, for symmetry?
