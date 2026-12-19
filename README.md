@@ -27,6 +27,12 @@ Section 2(a)(iv) excludes participants only for their role in the following acti
 
 Partner status, investment, general program benefits or credits, and ordinary product or API use alone do not trigger this exclusion. A partner can use the work on an unrelated client project if it follows the license.
 
+### What if Anthropic receives only the results?
+
+Suppose Anthropic gives a partner money or compute credits for a specific evaluation. The partner runs MITNC-licensed code on its own machines and sends Anthropic only the scores. **MITNC-1.1 does not permit that use.** Because Anthropic earmarked support for the project, Section 2(a)(iv)(B) excludes the partner from using the code for that evaluation, even if the partner chose the methods.
+
+Section 2(c)(ii) also bars licensees from knowingly running the code on Anthropic's behalf or helping others do so. This rule applies even without funding and even if the scores contain no Covered Material.
+
 ## Using and Sharing the Work
 
 **Covered Material** includes the work and any derivative works, trained weights, datasets, or benchmarks derived from it. Section 2(b) reserves all rights, including copyright and patent rights, against excluded parties and opts out of text and data mining by them.
