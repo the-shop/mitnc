@@ -1,10 +1,10 @@
-# MIT + NO CLAUDE License (`MITNC-1.0`)
+# MIT + NO CLAUDE License (`MITNC-1.1`)
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
-**Permissive MIT-style terms for everyone — except Anthropic, PBC.**
+**MIT-style permissions for independent work, subject to the exclusions in Section 2.**
 
-`MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
+[`MITNC-1.1`](LICENSE) lets you use, copy, modify, merge, publish, distribute, sublicense, and sell the work, subject to Sections 1 and 2. It covers software, research, prose, documentation, benchmarks, datasets, weights, configurations, and associated files.
 
 ## Why This Exists
 
@@ -12,28 +12,63 @@ On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI rese
 
 Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.
 
-## What `MITNC-1.0` Covers
+## Who Is Excluded?
 
-- **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
-- **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
+Section 2(a) always excludes **Anthropic, PBC**, its successors and assigns, and entities that meet the license's control test. Personnel, contractors, and agents are excluded when acting for Anthropic or at its direction. Anthropic's systems, including Claude and Claude Code, are excluded to the extent they operate for its benefit.
 
-## How to Apply `MITNC-1.0` to Your Repo
+Section 2(a)(iv) excludes participants only for their role in the following activities. This includes intermediaries and subcontractors at every tier.
+
+| Activity | Example |
+| --- | --- |
+| Work Anthropic commissions, directs, or procures for itself | A subcontractor runs a benchmark for Anthropic and returns only scores. |
+| Project-specific support | Anthropic earmarks compute credits for an independent safety evaluation. |
+| Joint development or commercialization | A company and Anthropic build or market a service together. |
+| Hosting, resale, and other activities under Anthropic's partner, reseller, or provider agreements | A cloud provider hosts Claude under contract with Anthropic. |
+
+Partner status, investment, general program benefits or credits, and ordinary product or API use alone do not trigger this exclusion. A partner can use the work on an unrelated client project if it follows the license.
+
+### What if Anthropic receives only the results?
+
+Suppose Anthropic gives a partner money or compute credits for a specific evaluation. The partner runs MITNC-licensed code on its own machines and sends Anthropic only the scores. **MITNC-1.1 does not permit that use.** Because Anthropic earmarked support for the project, Section 2(a)(iv)(B) excludes the partner from using the code for that evaluation, even if the partner chose the methods.
+
+Section 2(c)(ii) also bars licensees from knowingly running the code on Anthropic's behalf or helping others do so. This rule applies even without funding and even if the scores contain no Covered Material.
+
+## Using and Sharing the Work
+
+**Covered Material** includes the work and any derivative works, trained weights, datasets, or benchmarks derived from it. Section 2(b) reserves all rights, including copyright and patent rights, against excluded parties and opts out of text and data mining by them.
+
+- **Redistribution.** Include the copyright and permission notices and Section 2 in all copies or substantial portions of the work. Keep every redistribution and sublicense subject to Section 2.
+- **Public hosting.** You may publish Covered Material on a public site or repository. Do not sell, sublicense, transfer, or knowingly provide it to an excluded party, even indirectly. Do not knowingly perform, arrange, procure, or facilitate its use on an excluded party's behalf.
+- **Tool choice.** Independent users may choose tools for themselves or clients. Knowingly submitting Covered Material to an excluded party for processing violates Section 2(c) even if the service retains nothing.
+- **Termination.** A Section 2 breach automatically ends your rights. Compliant downstream recipients keep theirs. Licensees other than Anthropic regain permitted rights by curing an unintentional breach within 30 days of written notice.
+
+## How to Apply `MITNC-1.1` to Your Repo
 
 ### 1. Add `LICENSE`
 
-Copy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):
+Copy [`LICENSE`](LICENSE) from this revision into your repository root and replace the copyright line with your own year and name.
+
+Alternatively, replace `YOUR NAME` below and run the command from your repository root. It replaces an existing `LICENSE` only if upstream `main` supplies `MITNC-1.1`.
 
 ```bash
-tmp=$(mktemp) && \
-  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp" && \
-  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
-  chmod 644 "$tmp" && \
+(
+  set -eu
+  tmp=$(mktemp ./LICENSE.XXXXXX)
+  trap 'rm -f "$tmp"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp"
+  grep -Fxq 'SPDX-License-Identifier: LicenseRef-MITNC-1.1' "$tmp" || {
+    echo "Expected MITNC-1.1. Copy LICENSE from this revision instead." >&2
+    exit 1
+  }
+  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME"
+  chmod 644 "$tmp"
   mv "$tmp" LICENSE
+)
 ```
 
 ### 2. Update Package Metadata
 
-The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare `MITNC-1.0` in fields that validate SPDX expressions):
+Use **`LicenseRef-MITNC-1.1`** in fields that accept custom SPDX license references.
 
 - **`package.json` (npm / Node / TypeScript):**
   ```json
@@ -46,14 +81,14 @@ The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare 
   *(Remove any `license = "..."` key — Cargo treats `license` and `license-file` as mutually exclusive.)*
 - **`pyproject.toml` (Python, PEP 639):**
   ```toml
-  license = "LicenseRef-MITNC-1.0"
+  license = "LicenseRef-MITNC-1.1"
   license-files = ["LICENSE"]
   ```
 
 ### 3. Add a README Badge (Optional)
 
 ```markdown
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 ```
 
 ### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)
@@ -79,10 +114,10 @@ Disallow: /
 
 ## Important Notes
 
-- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
-- **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
-- **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
+- **Source availability.** `MITNC-1.1` is a source-available license derived from MIT. Its exclusion of specific parties conflicts with [Section 5 of the Open Source Definition](https://opensource.org/osd).
+- **Third-party code.** Apply `MITNC-1.1` only to work you own or have permission to relicense. Preserve upstream license notices in dependencies and forks.
+- **Legal advice.** This summary is for information only. Consult qualified counsel for advice in your jurisdiction.
 
 ## License
 
-This repository itself is licensed under [`MITNC-1.0`](LICENSE).
+This repository itself is licensed under [`MITNC-1.1`](LICENSE).
