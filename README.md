@@ -49,6 +49,18 @@ The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare 
   license = "LicenseRef-MITNC-1.0"
   license-files = ["LICENSE"]
   ```
+- **Hugging Face Model / Dataset Card (`README.md` YAML front matter):**
+  ```yaml
+  ---
+  license: other
+  license_name: mitnc-1.0
+  license_link: LICENSE
+  ---
+  ```
+- **Source file header (optional):**
+  ```text
+  SPDX-License-Identifier: LicenseRef-MITNC-1.0
+  ```
 
 ### 3. Add a README Badge (Optional)
 
@@ -76,6 +88,24 @@ Disallow: /
 User-agent: anthropic-ai
 Disallow: /
 ```
+
+To strengthen the machine-readable text-and-data-mining (TDM) opt-out referenced in Section 2 of [`LICENSE`](LICENSE) (EU DSM Directive Art. 4(3), [W3C TDM Reservation Protocol](https://www.w3.org/2022/tdmrep/)), you can also publish:
+
+- **HTTP response header** (for self-hosted web/doc servers or CDNs):
+  ```http
+  tdm-reservation: 1
+  ```
+- **`.well-known/tdmrep.json`** at your site root:
+  ```json
+  [
+    {
+      "location": "/",
+      "tdm-reservation": 1
+    }
+  ]
+  ```
+
+*(Note: `tdm-reservation: 1` is a broad machine-readable TDM reservation for that host rather than an Anthropic-only rule; your `LICENSE` remains what grants MIT-style permissions to everyone else.)*
 
 ## Important Notes
 
