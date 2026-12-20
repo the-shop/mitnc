@@ -21,12 +21,12 @@ Public builders should not have to donate code, research, benchmarks, or prose t
 
 ### 1. Add `LICENSE`
 
-Copy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):
+Copy [`LICENSE`](LICENSE) into the root of your repository. The template includes a non-binding automated-agent notice; replace the copyright holder and set `OWNER/REPO` to your GitHub `owner/repo` (using a temp file so a failed download never truncates an existing `LICENSE`):
 
 ```bash
 tmp=$(mktemp) && \
   curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp" && \
-  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
+  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1).replace("OWNER/REPO", sys.argv[3]))' "$tmp" "YOUR NAME" "OWNER/REPO" && \
   chmod 644 "$tmp" && \
   mv "$tmp" LICENSE
 ```
@@ -76,6 +76,22 @@ Disallow: /
 User-agent: anthropic-ai
 Disallow: /
 ```
+
+### 5. Optional Request Telemetry and Access Record
+
+After you replace `OWNER/REPO`, the non-binding automated-agent notice in [`LICENSE`](LICENSE) points automated agents at https://no-claude.com/verify?repo=OWNER/REPO. Requests to `/verify` require a `repo` query parameter (`surface` is optional and defaults to `canary`). Replace `OWNER/REPO` with your GitHub `owner/repo` to attribute requests to your repository. Fetching that canary is logged. [no-claude.com](https://no-claude.com) is an independent hosted Apache 2.0-NC project that credits `MITNC-1.0`; this telemetry is optional and informational only — not a condition of the `MITNC-1.0` license, and not proof of training use or repository access.
+
+For page loads, you can optionally add a 1×1 pixel whose URL includes `surface=readme`:
+
+```html
+<img src="https://no-claude.com/pixel.gif?repo=OWNER/REPO&surface=readme" width="1" height="1" alt="">
+```
+
+Public per-repo aggregates: https://no-claude.com/access?repo=OWNER/REPO (human page) and https://no-claude.com/api/access?repo=OWNER/REPO (JSON). Only aggregate counts are public — no IP addresses or user agents — and API responses are cached up to 60 seconds. `repo=` is self-declared.
+
+- **Labels:** `Anthropic IP verified` means the source IP matched Anthropic's official published crawler IPv4 ranges ([feed](https://claude.com/crawling/bots.json), cached at most 1 hour); IPv6 sources are never IP-verified. `Claude UA unverified` is a user-agent claim only (spoofable). `GitHub Camo` means GitHub's Camo proxy fetched the image. Other labels: `Other automated` and `Browser or other`.
+- **Data and limits:** Raw per-request logs (IP, ASN, user agent, referer, method, internal row id, etc.) are stored privately by no-claude.com in Cloudflare D1 for access/bot analysis; the admin dashboard is gated. Logging is best-effort. GitHub Camo proxies README images, so pixel hits are coarse and hide the original viewer. User agents can be spoofed, and absence of hits does not mean there was no repository access.
+- **Opt-out:** Omit the optional pixel and remove the non-binding notice from your copy of [`LICENSE`](LICENSE). Leaving `OWNER/REPO` unreplaced is not an opt-out: requests can still be logged under the placeholder. Removing the notice and pixel stops future requests from your copy only; past rows remain unless the operator deletes them, and there is no automatic retention or purge.
 
 ## Important Notes
 
