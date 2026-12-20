@@ -1,0 +1,6 @@
+# Cloudflare Pages / compatible static _headers format.
+# Apply only where the host/operator controls the relevant TDM rights.
+# If the site contains mixed-rights resources, scope this rule more narrowly.
+
+/*
+  tdm-reservation: 1

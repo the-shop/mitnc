@@ -1,88 +1,45 @@
-# MIT + NO CLAUDE License (`MITNC-1.0`)
+# No-Claude Source-Available License (NCSAL-1.0)
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+NCSAL-1.0 is a custom, restrictive, source-available license. It is not an Open Source license approved by the Open Source Initiative and is not affiliated with, sponsored by, or endorsed by the Massachusetts Institute of Technology.
 
-**Permissive MIT-style terms for everyone — except Anthropic, PBC.**
+## Package contents
 
-`MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
+- `LICENSE` — operative terms for a Work released under NCSAL-1.0.
+- `LICENCE-REUSE` — reuse terms for the canonical NCSAL-1.0 text itself.
+- `NOTICE` — adoption and attribution notice.
+- `RATIONALE.md` — explanatory design rationale and limitations.
+- `FAQ.md` — practical explanations; the operative `LICENSE` controls.
+- `CHANGELOG.md` — release history.
+- `CONTRIBUTOR-AGREEMENT.md` — optional written patent-grant assent record.
+- `CONTRACTUAL-ASSENT-GUIDE.md` — implementation guidance for obtaining valid assent to the Contractual Layer.
+- `.well-known/tdmrep.json` — W3C TDM Reservation Protocol template.
+- `robots.txt` — supplemental crawler directives.
+- `config/cloudflare/_headers` and `config/nginx/tdm-reservation.conf` — example HTTP response-header configurations.
+- `MANIFEST.sha256` — SHA-256 checksums for package files.
 
-## Why This Exists
+## Applying NCSAL-1.0 to a Work
 
-On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.
+1. Identify the Work and the person or entity applying the License.
+2. Identify the applicable rights holder(s) and confirm authority for each right being granted.
+3. Replace the copyright placeholder in `LICENSE` with the applicable year and rights holder(s).
+4. Include the complete `LICENSE` with the Work and retain the required notice in copies or substantial portions.
+5. Identify third-party components, files, data, and other materials governed by separate terms.
+6. State clearly which files or resources are covered where the distribution contains mixed-rights material.
+7. Publish TDM reservation signals only for resources for which the deploying rights holder controls the relevant rights and intends to make the reservation.
+8. Keep a record of the exact NCSAL version distributed with each release.
 
-Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.
+Each adopter applies NCSAL-1.0 independently to its own Work. No central NCSAL licensing authority, membership, certification, or approval is required.
 
-## What `MITNC-1.0` Covers
+## Contractual assent
 
-- **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
-- **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
+The Intellectual Property License Layer and Contractual Layer are distinct. The Contractual Layer applies only where the relevant recipient has validly assented under applicable law. Merely placing a copy of the License in a repository, displaying a notice, or making a Work downloadable does not necessarily establish contractual assent. See `CONTRACTUAL-ASSENT-GUIDE.md`.
 
-## How to Apply `MITNC-1.0` to Your Repo
+## TDM deployment scope
 
-### 1. Add `LICENSE`
+The supplied TDM configuration examples reserve the entire path scope to which they are applied. On a host containing mixed-rights content, narrow the JSON `location` and HTTP header scope to resources for which the deploying rights holder has authority and intends to reserve TDM rights. Verify the actual deployed response headers and `/.well-known/tdmrep.json` response.
 
-Copy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):
+The TDM Reservation Protocol signal and `robots.txt` directives are technical communication mechanisms. They are not access controls, do not authenticate a rights holder, and do not independently guarantee legal effectiveness in every jurisdiction.
 
-```bash
-tmp=$(mktemp) && \
-  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp" && \
-  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
-  chmod 644 "$tmp" && \
-  mv "$tmp" LICENSE
-```
+## Legal character
 
-### 2. Update Package Metadata
-
-The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare `MITNC-1.0` in fields that validate SPDX expressions):
-
-- **`package.json` (npm / Node / TypeScript):**
-  ```json
-  "license": "SEE LICENSE IN LICENSE"
-  ```
-- **`Cargo.toml` (Rust):**
-  ```toml
-  license-file = "LICENSE"
-  ```
-  *(Remove any `license = "..."` key — Cargo treats `license` and `license-file` as mutually exclusive.)*
-- **`pyproject.toml` (Python, PEP 639):**
-  ```toml
-  license = "LicenseRef-MITNC-1.0"
-  license-files = ["LICENSE"]
-  ```
-
-### 3. Add a README Badge (Optional)
-
-```markdown
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
-```
-
-### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)
-
-For your own websites or documentation hosts *(note: `robots.txt` does not govern GitHub-hosted repositories)*:
-
-```text
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-Web
-Disallow: /
-
-User-agent: Claude-User
-Disallow: /
-
-User-agent: Claude-SearchBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-```
-
-## Important Notes
-
-- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
-- **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
-- **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
-
-## License
-
-This repository itself is licensed under [`MITNC-1.0`](LICENSE).
+NCSAL-1.0 grants only rights that the relevant rights holder or contributor owns or is authorised to license. Contractual restrictions require valid assent and remain subject to applicable law. Mandatory statutory exceptions, limitations, and defences are preserved. The interpretation and enforceability of particular provisions may vary by jurisdiction and facts.
