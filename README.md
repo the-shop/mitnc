@@ -77,21 +77,21 @@ User-agent: anthropic-ai
 Disallow: /
 ```
 
-### 5. Optional Request Telemetry and Access Record
+### 5. Access Detection and Enforcement Record (Optional)
 
-After you replace `OWNER/REPO`, the non-binding automated-agent notice in [`LICENSE`](LICENSE) points automated agents at https://no-claude.com/verify?repo=OWNER/REPO. Requests to `/verify` require a `repo` query parameter (`surface` is optional and defaults to `canary`). Replace `OWNER/REPO` with your GitHub `owner/repo` to attribute requests to your repository. Fetching that canary is logged. [no-claude.com](https://no-claude.com) is an independent hosted Apache 2.0-NC project that credits `MITNC-1.0`; this telemetry is optional and informational only — not a condition of the `MITNC-1.0` license, and not proof of training use or repository access.
+MITNC-1.0 does not allow Anthropic (an Excluded Party) to access, copy, crawl, or otherwise use the Work. Section 2(b) reserves all rights against Anthropic for those uses. A prohibition is difficult to enforce without a record that access occurred. After you replace `OWNER/REPO`, the non-binding notice in [`LICENSE`](LICENSE) points automated agents at https://no-claude.com/verify?repo=OWNER/REPO, producing a timestamped request record when clients fetch that repo-tagged URL. A hit classified `Anthropic IP verified`—the source IP matched Anthropic's official crawler ranges—is the access signal an owner would need to investigate or pursue enforcement. [no-claude.com](https://no-claude.com) is an independent hosted Apache 2.0-NC project crediting `MITNC-1.0`. The notice is optional, non-binding, creates no new obligation, and does not change the license terms.
 
-For page loads, you can optionally add a 1×1 pixel whose URL includes `surface=readme`:
+For additional page-load requests, you can optionally add a 1×1 pixel whose URL includes `surface=readme`:
 
 ```html
 <img src="https://no-claude.com/pixel.gif?repo=OWNER/REPO&surface=readme" width="1" height="1" alt="">
 ```
 
-Public per-repo aggregates: https://no-claude.com/access?repo=OWNER/REPO (human page) and https://no-claude.com/api/access?repo=OWNER/REPO (JSON). Only aggregate counts are public — no IP addresses or user agents — and API responses are cached up to 60 seconds. `repo=` is self-declared.
+Public per-repo access counts: https://no-claude.com/access?repo=OWNER/REPO (human page) and https://no-claude.com/api/access?repo=OWNER/REPO (JSON). Only aggregate counts are public—no raw IP addresses or user agents—and API responses are cached up to 60 seconds.
 
-- **Labels:** `Anthropic IP verified` means the source IP matched Anthropic's official published crawler IPv4 ranges ([feed](https://claude.com/crawling/bots.json), cached at most 1 hour); IPv6 sources are never IP-verified. `Claude UA unverified` is a user-agent claim only (spoofable). `GitHub Camo` means GitHub's Camo proxy fetched the image. Other labels: `Other automated` and `Browser or other`.
-- **Data and limits:** Raw per-request logs (IP, ASN, user agent, referer, method, internal row id, etc.) are stored privately by no-claude.com in Cloudflare R2 for access/bot analysis; aggregate counts are kept in Cloudflare D1. The admin dashboard is gated. Logging is best-effort. GitHub Camo proxies README images, so pixel hits are coarse and hide the original viewer. User agents can be spoofed, and absence of hits does not mean there was no repository access.
-- **Opt-out:** Omit the optional pixel and remove the non-binding notice from your copy of [`LICENSE`](LICENSE). Leaving `OWNER/REPO` unreplaced is not an opt-out: requests can still be logged under the placeholder. Removing the notice and pixel stops future requests from your copy only; past rows remain unless the operator deletes them, and there is no automatic retention or purge.
+- **Evidence and limits:** `/verify` and the optional pixel record only requests reaching no-claude.com with the self-declared `repo=` tag; they do not observe GitHub views or clones. `Anthropic IP verified` means the source IP matched Anthropic's official published crawler IPv4 ranges ([feed](https://claude.com/crawling/bots.json), cached at most 1 hour). It is evidence of a request from that range—not proof of Anthropic identity, copying, training, or legally sufficient access. IPv6 sources are never IP-verified; user agents can be spoofed; `GitHub Camo` can obscure the original viewer. Absence of hits does not mean there was no repository access.
+- **Data and retention:** Raw per-request logs (timestamp, IP, ASN, user agent, referer, method, internal row id, etc.) are stored privately by no-claude.com in Cloudflare R2 for access/bot analysis; aggregate counts are kept in Cloudflare D1. The admin dashboard is gated. Logging is best-effort. Past rows remain unless the operator deletes them; there is no automatic retention or purge.
+- **Opt-out:** To stop future requests from your copy, remove the non-binding notice and omit the optional pixel. Leaving `OWNER/REPO` unreplaced is not an opt-out: requests can still be logged under the placeholder. Past rows remain unless the operator deletes them.
 
 ## Important Notes
 
