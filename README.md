@@ -83,6 +83,14 @@ Disallow: /
 - **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
 - **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
 
+## Optional Strict Variant (`MITNC-1.0-STRICT`)
+
+If you want to keep [`LICENSE`](LICENSE) (`MITNC-1.0`) unchanged for permissive independent developer tooling, use `MITNC-1.0`. If you want maximum exclusion covering indirect benefit and third-party channels, [`LICENSE-STRICT`](LICENSE-STRICT) (`LicenseRef-MITNC-1.0-STRICT`) additionally closes:
+
+- **Derived-artifact laundering:** extends flow-down and no-pass-through to synthetic data, embeddings, tokenizer vocabularies, RL trajectories, preference/reward signals, and evaluation traces.
+- **Data brokers & proxy pipelines:** excludes multi-tier intermediaries, dataset aggregators, earmarked/commissioned work, and "results-only" evaluations benefiting Anthropic.
+- **Third-party hosted Claude channels & tooling:** excludes Anthropic models accessed through third-party cloud platforms, API gateways, IDEs, or agents (even under zero-data-retention terms), scoped strictly to that use so the same developer remains licensed when using non-Anthropic tools.
+
 ## License
 
 This repository itself is licensed under [`MITNC-1.0`](LICENSE).
