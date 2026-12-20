@@ -53,8 +53,10 @@ The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare 
 ### 3. Add a README Badge (Optional)
 
 ```markdown
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ```
+
+The badge should link to your own `LICENSE`; if it is not at the repository root, adjust the relative path accordingly.
 
 ### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)
 
