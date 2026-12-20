@@ -1,88 +1,385 @@
-MIT + NO CLAUDE License (MITNC-1.0)
-SPDX-License-Identifier: LicenseRef-MITNC-1.0
+No-Claude Source-Available License
+Version 1.0
+SPDX-License-Identifier: LicenseRef-NCSAL-1.0
 
-Copyright (c) 2026 The Shop
+Copyright (c) [YEAR] [COPYRIGHT HOLDER(S)]
 
-Permission is hereby granted, free of charge, to any person or entity —
-EXCEPT any Excluded Party defined below — obtaining a copy of this
-software, source code, research, prose, documentation, benchmarks,
-datasets, weights, configurations, and associated files (the "Work"),
-to deal in the Work without restriction, including without limitation
-the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Work, and to permit persons to whom the Work
-is furnished to do so, subject to the following conditions:
+This Work is made available under the No-Claude Source-Available License
+(NCSAL-1.0). NCSAL-1.0 is a source-available, custom restrictive license.
+It is not an Open Source license approved by the Open Source Initiative.
 
-1. NOTICE AND FLOW-DOWN.
-   The above copyright notice, this permission notice, and Section 2
-   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
-   portions of the Work. Any redistribution, sublicense, or derivative
-   work (including trained weights, datasets, or benchmarks derived from
-   the Work) must remain subject to Section 2. Any purported license or
-   sublicense to an Excluded Party is void.
+1. DEFINITIONS AND INTERPRETATION
 
-2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
-   This Section 2 is a limitation on the scope of the license grant and
-   an express reservation of all rights against Excluded Parties,
-   including an express machine-readable and contractual opt-out from
-   text and data mining (including under Article 4(3) of EU Directive
-   2019/790 and equivalent laws worldwide). No license, permission, or
-   right of any kind under copyright, patent, or otherwise is granted
-   to any Excluded Party.
+1.1 "Work" means the software, source code, object code, documentation,
+data, materials, or other subject matter identified by the Licensor as
+being made available under this License, including files and components
+distributed with it, but excluding separately identified materials that
+are expressly provided under different terms.
 
-   (a) "Excluded Party" means:
-       (i)   Anthropic, PBC, its successors and assigns, and any entity
-             that controls, is controlled by, or is under common control
-             with Anthropic, PBC ("Affiliate", where "control" means
-             ownership of more than 50% of voting interests or the direct
-             power to direct management or policies);
-       (ii)  any officer, director, employee, contractor, or agent when
-             acting for, on behalf of, or at the direction of Anthropic,
-             PBC or its Affiliates; and
-       (iii) any crawler, scraper, training pipeline, evaluation harness,
-             model, product, service, or automated system owned, operated,
-             or controlled by Anthropic, PBC or its Affiliates (including
-             without limitation Claude, Claude Code, ClaudeBot,
-             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
-             any successor or internal research model) to the extent
-             operating for the benefit of Anthropic, PBC or its Affiliates.
+1.2 "Licensor" means the person or entity applying this License to the
+Work and granting the permissions stated in it. A Licensor need not own
+or control the NCSAL-1.0 text itself. Each Licensor is responsible for
+identifying the rights holder(s) and rights covered by the grant for the
+particular Work.
 
-   (b) Excluded Uses. All rights are reserved against any Excluded Party
-       with respect to accessing, copying, crawling, scraping, indexing,
-       ingesting, training on, pretraining on, post-training on,
-       fine-tuning on, reinforcing on, distilling from, evaluating on,
-       benchmarking on, generating synthetic data from, modifying,
-       distributing, or otherwise using the Work — in whole or in part,
-       whether source code, research, prose, documentation, benchmarks,
-       datasets, weights, prompts, configurations, or any other material
-       — for any purpose whatsoever, including model training, algorithmic
-       or compute-multiplier research, safety or alignment evaluation,
-       commercial products, or internal research.
+1.3 "Rights Holder" means a person or entity that owns or controls
+copyright, patent, or other intellectual-property rights in the Work and
+has authority to grant the relevant permission.
 
-   (c) No Pass-Through; Independent Users. No licensee may sublicense,
-       transfer, sell, or knowingly provide the Work (or any derivative
-       work, dataset, or weights derived from it) to an Excluded Party.
-       Merely hosting or publishing the Work on a public repository or
-       website does not breach this section. Nothing in Section 2
-       restricts independent third-party licensees from using the Work
-       with their own chosen tools or services for their own non-Anthropic
-       purposes; however, such use grants no license or right of any kind
-       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
-       on, distill from, or otherwise use the Work.
+1.4 "You" or "Licensee" means an individual or legal entity exercising
+a permission under this License. "Your" has a corresponding meaning.
 
-   (d) Termination and Severability. Any violation of Section 2
-       automatically terminates the breaching party's rights under this
-       license without affecting the rights of compliant downstream
-       recipients. A non-Excluded licensee who cures an unintentional
-       breach within 30 days of written notice has its rights reinstated.
-       If any part of Section 2 is held unenforceable, no license or right
-       is granted to any Excluded Party to the maximum extent permitted by
-       law, and all remaining provisions remain in full effect.
+1.5 "Contribution" means any material submitted or provided by a
+Contributor for inclusion in the Work. Acceptance or incorporation of a
+Contribution into the Work does not itself establish ownership or patent
+authority over that Contribution.
 
-3. DISCLAIMER.
-   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
-   OR THE USE OR OTHER DEALINGS IN THE WORK.
+1.6 "Contributor" means any person or entity submitting or otherwise
+providing a Contribution to the Work under circumstances in which that
+Contribution is incorporated into or accepted for the Work.
+
+1.7 "Patent-Licensing Contributor" means a Contributor who has submitted
+or provided the relevant Contribution under this instrument with valid
+assent to the patent grant in Section 3, or who has separately agreed
+in writing to grant the relevant patent rights.
+
+1.8 "Copyright Derivative Work" means a work that adapts, modifies,
+translates, or incorporates protected expression from the Work in a
+manner that constitutes a derivative work or other adaptation under
+applicable copyright law. A change, interface, interoperability layer,
+or independently created work is not a Copyright Derivative Work merely
+because it is compatible with, refers to, or was developed using
+unprotected ideas or functionality of the Work.
+
+1.9 "Computational Output" means an embedding, index, extracted
+representation, synthetic dataset, evaluation result, benchmark result,
+or other computationally generated material that is intentionally
+generated from the Work and materially shaped by it. Computational
+Output excludes independently created material and material resulting
+only from incidental, negligible, or de minimis exposure to the Work.
+
+1.10 "Model Artefact" means model weights, checkpoints, adapters,
+low-rank adaptations (including LoRAs), fine-tuned or post-trained
+models, distilled models, or other persistent model parameters or
+artifacts where the Work was intentionally used, or is shown on
+reasonably available evidence to have made a material contribution,
+during training, fine-tuning, post-training, reinforcement learning,
+distillation, or a comparable model-development process. A Model
+Artefact does not include a model where the Work was neither
+intentionally used nor shown to have made a material contribution.
+
+1.11 "Material Contribution" means a non-trivial contribution that is
+more than incidental, negligible, or de minimis. Whether a material
+contribution occurred is assessed on reasonably available evidence,
+which may include provenance records, training or processing
+documentation, dataset composition, and the manner and extent of use.
+Mere exposure to, or inclusion alongside, the Work does not by itself
+establish material contribution. Failure to maintain provenance records
+does not by itself establish either the presence or absence of material
+contribution.
+
+1.12 "Intentionally used" means deliberately selected or included as an
+input to the relevant training or processing activity. It does not mean
+mere presence in a broader dataset, incidental exposure, or accidental
+collection without deliberate selection or inclusion for that activity.
+
+1.13 "Excluded Party" means:
+(a) Anthropic, PBC, its successors and assigns, any entity that acquires
+all or substantially all of the relevant business or assets, and any
+Affiliate;
+(b) any officer, director, employee, contractor, or agent of an entity
+described in paragraph (a), but only when acting for, on behalf of, or
+at the direction of that entity;
+(c) any crawler, scraper, training pipeline, evaluation harness, model,
+product, service, or automated system owned, operated, or controlled by
+an entity described in paragraph (a), including Claude, Claude Code,
+ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+their successors or internal research systems, to the extent operating
+for the benefit of such entity; and
+(d) any entity, intermediary, proxy, or arrangement established or used
+primarily to obtain access to, copies of, or rights in the Work on
+behalf of an entity described in paragraph (a).
+
+1.14 "Affiliate" means an entity that directly or indirectly controls,
+is controlled by, or is under common control with the relevant entity.
+"Control" means ownership of more than fifty percent (50%) of the
+voting interests or the direct power to direct management or policies.
+An entity is not an Excluded Party solely because it has an ordinary
+commercial relationship with an entity described in Section 1.13.
+
+1.15 "Intellectual Property License Layer" means the copyright and
+patent permissions expressly granted by Sections 2 and 3.
+
+1.16 "Contractual Layer" means the contractual covenants in this
+License, which bind a person only where that person has validly
+assented to them under applicable law.
+
+1.17 Headings are for convenience and do not affect interpretation.
+"Including" means including without limitation. References to
+applicable law include its mandatory provisions, exceptions, and
+defences.
+
+2. COPYRIGHT PERMISSION; RESERVATIONS; EXCLUDED-PARTY RESTRICTIONS
+
+2.1 Copyright permission to eligible recipients.
+Subject to the terms of this License, each Rights Holder grants You a
+worldwide, non-exclusive, royalty-free, no-charge, perpetual copyright
+license to use, reproduce, prepare Copyright Derivative Works of,
+publicly display, publicly perform, sublicense, and distribute the Work
+and
+Copyright Derivative Works, in source or object form, for any purpose,
+including commercial purposes, except as restricted by this License.
+This grant extends only to rights the relevant Rights Holder owns or
+has authority to license.
+
+2.2 Notice and scope of grant.
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Work. The copyright and
+patent permissions granted under this instrument are subject to the
+applicable limitations and reservations concerning Excluded Parties
+set out in Section 2, to the extent those limitations and reservations
+define or restrict the scope of rights granted under the Intellectual
+Property License Layer. Contractual obligations under Section 2 apply
+separately and only where valid contractual assent exists under the
+Contractual Layer. Nothing in this subsection converts a contractual
+covenant into a condition of copyright or patent authorization.
+
+2.3 Reservation against Excluded Parties.
+No copyright, patent, or other intellectual-property permission is
+granted by this License to an Excluded Party. All rights not expressly
+granted are reserved by the applicable Rights Holder(s), including
+rights to prohibit or restrict text and data mining where, and to the
+extent, such reservation is effective under applicable law. This
+reservation is intended to constitute an express reservation of rights
+for purposes including Article 4(3) of Directive (EU) 2019/790 and
+equivalent provisions, where applicable. Whether a particular act
+requires authorization or falls within an exception or limitation is
+determined by applicable law.
+
+2.4 Contractual restrictions on use for Excluded Parties.
+Where You have validly assented to the Contractual Layer, You shall
+not, directly or indirectly, use, authorize, facilitate, or knowingly
+provide the Work, a Copyright Derivative Work, Computational Output,
+or Model Artefact to an Excluded Party for the purpose of, or in a
+manner that enables:
+(a) training, pretraining, post-training, fine-tuning, reinforcement
+learning, distillation, synthetic-data generation, or evaluation of an
+AI or machine-learning model or system;
+(b) incorporation into, development of, or operation of a commercial
+product or service;
+(c) internal research and development, model development, or
+benchmarking; or
+(d) obtaining, retaining, processing, or exploiting the Work or any
+such material for the benefit of an Excluded Party.
+
+2.5 Indirect provision and circumvention.
+The restriction in Section 2.4 includes knowing provision through a
+broker, scraper, aggregator, mirror, repository, dataset vendor,
+benchmark bundle, intermediary, or other arrangement where the
+provision is made for, or is reasonably understood to be for, an
+Excluded Party. You shall not knowingly structure a transaction or
+submission to evade the restrictions in this Section.
+
+2.6 No pass-through; no sublicense.
+You may not sublicense, transfer, sell, or knowingly provide rights in
+the Work, a Copyright Derivative Work, a Computational Output, or a
+Model Artefact to an Excluded Party. You may not submit, upload, or
+transmit the Work, a Copyright Derivative Work, a Computational Output,
+or a Model Artefact through a tool, service, or infrastructure operated
+by an Excluded Party where You know that the submission will make the
+material available to that Excluded Party. A distributor cannot bind a downstream recipient to
+this License merely by passing along a notice; each recipient is bound
+by contractual obligations only through that recipient's own valid
+assent. No sublicense or purported grant to an Excluded Party is
+authorized.
+
+2.7 Public availability and independent activity.
+Public hosting, publication, or distribution of the Work to the public
+does not, by itself, constitute a breach of Section 2.4 or 2.6.
+Nothing in this License prohibits independent research, criticism,
+commentary, reporting, safety auditing, or the publication of
+independently created findings that do not reproduce protected portions
+of the Work or otherwise violate applicable rights. A person is not
+liable under the Contractual Layer for silent routing, or for
+unauthorized or incidental transmission outside that person's
+knowledge and reasonable control.
+
+2.8 Provenance and notice.
+Where You are bound by the Contractual Layer, know that a
+Computational Output or Model Artefact incorporates, derives from, or
+reflects a Material Contribution from the Work, possess relevant
+provenance information, and distribute or license that artefact to
+another person, You shall provide a reasonably prominent written
+notice identifying the Work and describing the relevant relationship
+to it. This obligation is cumulative: knowledge, possession of
+relevant provenance information, and distribution or licensing must
+all be present. This Section does not require a person to make
+unsupported claims about provenance.
+
+2.9 Technical reservations.
+The Rights Holder(s) may publish machine-readable reservation signals,
+including a W3C Text and Data Mining Reservation Protocol file at
+`/.well-known/tdmrep.json`, an HTTP `tdm-reservation: 1` response
+header, and an optional `tdm-policy` header. Such signals supplement
+this License and any applicable legal reservation; they do not
+independently expand rights or create liability beyond applicable law.
+
+2.10 Statutory exceptions and defences.
+Nothing in this License excludes, restricts, or purports to waive a
+mandatory statutory exception, limitation, defence, or other right
+that cannot lawfully be excluded or waived. Nothing in this License
+asserts ownership of uncopyrightable ideas, facts, methods, styles,
+functionalities, or other material not protected by applicable law.
+
+2.11 Termination and reinstatement.
+If You are an eligible Licensee and materially breach an applicable
+contractual obligation under the Contractual Layer to which You are
+bound, Your permissions under the Intellectual Property License Layer
+terminate automatically upon the breach, to the extent permitted by
+applicable law. Termination does not affect a compliant downstream
+recipient whose rights were validly obtained and who is not in breach.
+For an unintentional breach capable of cure, the Rights Holder(s) shall
+reinstate the terminated permissions prospectively if You cure the
+breach within thirty (30) days after receiving written notice. Reinstatement is
+prospective and does not retroactively authorize prior conduct or
+extinguish accrued liability. An Excluded Party receives no license
+under this instrument and has no cure or reinstatement right.
+
+2.12 Remedies.
+In the event of any unauthorized exercise of reserved intellectual
+property rights under the Intellectual Property License Layer, or any
+material breach or threatened breach of an applicable, binding
+contractual obligation under the Contractual Layer, the applicable
+Rights Holder(s) may seek injunctive, equitable, or other relief from
+a court of competent jurisdiction pursuant to the relevant legal cause
+of action and subject to applicable legal standards and requirements,
+in addition to all other available remedies.
+
+3. PATENT LICENSE AND DEFENSIVE TERMINATION.
+
+3.1 Definitions and patent grant.
+For purposes of this Section 3:
+- "Contributor" means any person or entity submitting or otherwise
+  providing a Contribution to the Work under circumstances in which
+  that Contribution is incorporated into or accepted for the Work.
+- "Contribution" means any material submitted or provided by a
+  Contributor for inclusion in the Work. Acceptance or incorporation
+  of a Contribution into the Work does not itself establish ownership
+  or patent authority over that Contribution.
+- "Patent-Licensing Contributor" means a Contributor who has submitted
+  or provided the relevant Contribution under this instrument with
+  valid assent to this patent grant, or who has separately agreed in
+  writing to grant the relevant patent rights.
+
+Subject to the terms of this License — and expressly excluding any
+Excluded Party — each Patent-Licensing Contributor grants to each
+eligible licensee a perpetual, worldwide, non-exclusive, no-charge,
+royalty-free, irrevocable (except as stated in this section) patent
+license to make, have made, use, offer to sell, sell, import, and
+otherwise transfer the Work, where such license applies solely to
+those patent claims licensable by such Patent-Licensing Contributor
+that are necessarily infringed by their Contribution(s) alone or by
+combination of their Contribution(s) with the Work to which such
+Contribution(s) were submitted. No patent license is implied solely
+from the incorporation, acceptance, publication, or distribution of a
+Contribution by a Contributor who is not a Patent-Licensing
+Contributor. This grant does not extend to any third-party
+Contributions or patent claims that the Patent-Licensing Contributor
+does not own or have authority to license.
+
+3.2 Defensive termination.
+If You institute patent litigation against any entity (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Work or a
+Contribution incorporated in the Work constitutes direct or
+contributory patent infringement, then any patent licenses granted to
+You under this License for that Work terminate as of the date such
+litigation is filed. This termination does not apply to a purely
+defensive counterclaim or cross-claim, or to a declaratory-judgment
+action seeking a declaration of non-infringement or invalidity filed
+solely in response to an earlier patent assertion concerning the Work
+first brought against You.
+
+
+4. CONDITIONS AND DISCLAIMER
+
+4.1 No additional restrictions on compliant recipients.
+Except for the restrictions expressly stated in this License, You may
+exercise the permissions granted to You without additional royalty,
+fee, or obligation to the Rights Holder(s).
+
+4.2 Disclaimer of warranty.
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND
+NONINFRINGEMENT. IN NO EVENT SHALL ANY RIGHTS HOLDER OR CONTRIBUTOR
+BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK,
+EXCEPT TO THE EXTENT SUCH EXCLUSION OR LIMITATION IS PROHIBITED BY
+APPLICABLE LAW.
+
+4.3 No obligation to provide support.
+Nothing in this License obliges any Rights Holder or Contributor to
+provide maintenance, support, updates, hosting, or other services.
+
+5. GENERAL
+
+5.1 Applicable law.
+This License is governed by the law identified by the Licensor in a
+written notice accompanying the Work, excluding conflict-of-law rules
+to the extent permitted by applicable law. If no governing law is
+identified, applicable law is determined by the relevant conflict-of-
+law rules. Nothing in this subsection displaces mandatory law.
+
+5.2 Jurisdiction.
+Any court proceeding shall be brought before a court of competent
+jurisdiction under applicable procedural and jurisdictional rules.
+Nothing in this License creates exclusive jurisdiction or venue where
+none may lawfully be created.
+
+5.3 Severability.
+If any provision is held unenforceable, it shall be enforced to the
+maximum extent permitted and the remaining provisions shall remain
+effective. A provision shall not be expanded beyond what applicable
+law permits.
+
+5.4 No waiver.
+Failure to enforce a provision is not a waiver of that provision or
+any other provision.
+
+5.5 Entire instrument; amendments.
+This License states the terms governing the permissions it grants.
+Any amendment or additional permission must be made by the relevant
+Rights Holder(s) in a writing that identifies the Work and the
+affected rights. A later version of this License does not
+automatically amend the terms applicable to copies of the Work
+distributed under an earlier version.
+
+5.6 Independent rights holders.
+Nothing in this License creates a central licensing authority,
+membership body, certification body, or exclusive steward for
+NCSAL-1.0. Each Licensor applies this License independently to its
+own Work and is responsible for the rights and notices applicable to
+that Work.
+
+5.7 Relationship of legal layers.
+The Intellectual Property License Layer and Contractual Layer are
+distinct. A contractual covenant binds only where valid contractual
+assent exists. Mere access to, viewing of, or downloading of the Work
+does not, by itself, conclusively establish contractual assent.
+Absence of a copyright or patent license does not, by itself,
+establish that every act of access or use infringes an intellectual-
+property right; infringement depends on the relevant right and
+applicable law.
+
+5.8 Third-party materials.
+The Work may include materials subject to separate rights or terms.
+The Licensor should identify known exclusions or separate notices.
+This License grants no rights that the Licensor does not own or
+control and cannot grant.
+
+5.9 No affiliation.
+NCSAL-1.0 is not affiliated with, sponsored by, or endorsed by the
+Massachusetts Institute of Technology.
+
+END OF LICENSE

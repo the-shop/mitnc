@@ -1,0 +1,20 @@
+# Supplemental crawler signals for resources covered by NCSAL-1.0.
+# These directives are not access controls and do not replace TDMRep.
+# Review crawler tokens and scope before deployment.
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+# No blanket User-agent: * disallow is applied here.
