@@ -1,0 +1,263 @@
+MIT + NO CLAUDE STRICT License (MITNC-Strict-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-Strict-1.0
+Notice: Source-available license (NOT OSI Open Source or FSF Free Software).
+Not affiliated with or endorsed by MIT, Anthropic, PBC, or any other named entity.
+
+Copyright (c) <YEAR> <COPYRIGHT HOLDER>
+
+Permission is hereby granted, free of charge, to any Eligible Licensee
+obtaining a copy of this software and associated materials — including
+source code, object code, documentation, text, research, specifications,
+benchmarks, datasets, prompts, model weights, configurations, and
+related files (collectively, the "Work") — to deal in the Work,
+including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Work, and to
+permit Eligible Licensees to whom the Work is furnished to do so,
+STRICTLY SUBJECT TO all conditions, scope limitations, and exclusions
+in Sections 1 through 4 below.
+
+1. ACCEPTANCE; SCOPE OF GRANT; ELIGIBLE LICENSEES; RESERVATION OF RIGHTS.
+   "Covered Material" means the Work and any derivative works,
+   compiled binaries, datasets, benchmarks, or model weights
+   (including fine-tuned, distilled, quantized, or adapter weights)
+   derived directly or indirectly from the Work, in whole or in part.
+
+   By copying, modifying, distributing, or otherwise using the Work or
+   other Covered Material, you agree to be bound by these terms. The
+   rights granted above apply ONLY to an "Eligible Licensee" and NOT
+   for any Prohibited Use. An "Eligible Licensee" is any natural person
+   or legal entity that is NOT a Prohibited Entity. Every exclusion in
+   Section 2 is an express condition and limitation on the scope of this
+   license grant. As against any Prohibited Entity or for any Prohibited
+   Use, all rights — including all copyright, patent, database, and
+   text-and-data-mining rights — are strictly reserved, and no express
+   or implied license of any kind is granted.
+
+2. PROHIBITED ENTITIES, PROHIBITED TOOLING, AND PROHIBITED USES.
+
+   (a) Prohibited Entities. "Prohibited Entity" means:
+       (i)   Anthropic, PBC (a Delaware Public Benefit Corporation), its
+             successors, assigns, acquirers, and any surviving entity in
+             a merger, consolidation, or transfer of substantially all
+             assets;
+       (ii)  any parent, subsidiary, affiliate, research lab, foundation,
+             or joint venture that controls, is controlled by, or is
+             under common control with Anthropic, PBC (where "control"
+             means direct or indirect ownership of more than 50% of
+             voting securities, the right to appoint a majority of the
+             board or governing body, or the power to direct management
+             or policies);
+       (iii) any officer, director, employee, intern, contractor,
+             vendor, data broker, researcher, or agent when acting for,
+             on behalf of, at the direction of, or as a conduit to
+             supply material to any entity in (i) or (ii);
+       (iv)  any automated client, crawler, scraper, indexer, model,
+             training or evaluation pipeline, agent, or service owned,
+             operated, or controlled by any entity in (i) or (ii)
+             (including without limitation Claude, Claude Code,
+             ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot,
+             anthropic-ai, and any successor or internal research
+             model); and
+       (v)   any person or entity — including intermediaries and
+             subcontractors at every tier, whether or not a direct
+             contract or agency relationship exists — solely with
+             respect to its participation in:
+             (A) work commissioned, directed, or procured by or for any
+                 entity in (i) or (ii), including evaluations or
+                 benchmarks where only results or scores are returned;
+             (B) projects (including independent research or
+                 evaluations) receiving funding, compute credits,
+                 compute capacity, data, model access, or personnel
+                 specifically earmarked by an entity in (i) or (ii) for
+                 that project;
+             (C) joint development or joint commercialization of models,
+                 products, or services with an entity in (i) or (ii); or
+             (D) training, testing, hosting, operating, integrating,
+                 marketing, distributing, reselling, or supporting
+                 models, products, or services of an entity in (i) or
+                 (ii) under a partner, reseller, or provider agreement
+                 for that purpose.
+             General partner status, minority investment, general
+             non-earmarked program credits, or unrelated projects do not
+             trigger paragraph (v).
+
+   (b) Prohibited Tooling. "Prohibited Tooling" means:
+       (i)   Claude Code in any form, including its CLI, IDE extensions,
+             desktop, web, mobile, cloud, remote agent, SDK, CI/CD, or
+             successor coding agent products released by any entity in
+             Section 2(a)(i) or (ii);
+       (ii)  any other AI model, product, application, API, endpoint, or
+             service developed, published, or operated by any entity in
+             Section 2(a)(i) or (ii) (including without limitation the
+             Claude family of models, Claude web/desktop/mobile apps,
+             Anthropic APIs, Claude Console, and successor models or
+             services); and
+       (iii) any third-party cloud platform, API router, aggregator,
+             IDE, editor, CLI, MCP server, or coding agent (including
+             without limitation Amazon Bedrock, Google Cloud Vertex AI,
+             Microsoft Azure, GitHub Copilot, Cursor, Windsurf, or
+             OpenRouter) to the extent knowingly used or knowingly
+             configured by the licensee to route, transmit, or process
+             Covered Material using any model, product, application,
+             API, endpoint, or service in (i) or (ii).
+       Prohibited Tooling does not include independent third-party
+       implementations of open protocols or specifications when not
+       routing, transmitting, or connecting Covered Material to any
+       model, product, application, API, endpoint, or service of an
+       entity in Section 2(a)(i) or (ii).
+
+   (c) Prohibited Uses. "Prohibited Use" means:
+       (i)   any access, copying, crawling, scraping, caching, indexing,
+             ingestion, reading, modification, distribution, training,
+             pretraining, post-training, fine-tuning, reinforcement
+             learning, distillation, evaluation, benchmarking, synthetic
+             data generation, or other use of Covered Material by a
+             Prohibited Entity for any purpose, whether
+             commercial, non-commercial, safety, alignment, or internal
+             research;
+       (ii)  any use of Covered Material (in whole or in part) by any
+             person or entity, including an Eligible Licensee, to
+             access, read, copy, load into context, index, embed, edit,
+             debug, review, refactor, translate, run, invoke, test,
+             build, evaluate, summarize, train on, fine-tune on, distill
+             from, generate modifications or derivative works from, or
+             otherwise process Covered Material using Prohibited
+             Tooling; or
+       (iii) knowingly performing, arranging, procuring, or facilitating
+             any use of Covered Material on behalf of a
+             Prohibited Entity, even if intermediaries split the work or
+             the Prohibited Entity receives only derived outputs,
+             metrics, or scores.
+       Using Prohibited Tooling solely on unrelated works does not
+       violate this license. Section 3(b) governs silent forwarding
+       by third-party providers.
+
+   (d) No Zero-Retention or Commercial-Plan Exception. Accessing
+       Prohibited Tooling under an enterprise, team, commercial API,
+       zero-data-retention (ZDR), HIPAA/BAA, or third-party cloud
+       agreement (such as Amazon Bedrock or Google Cloud Vertex AI) does
+       NOT authorize use of Covered Material with Prohibited Tooling.
+
+   (e) Express TDM Opt-Out. The copyright holder expressly reserves all
+       rights to reproduce, extract, or mine Covered Material for text and
+       data mining, machine learning, or AI training/evaluation, including an
+       express reservation of rights and contractual opt-out under
+       Article 4(3) of Directive (EU) 2019/790 and equivalent laws
+       worldwide (and machine-readable where paired with technical
+       signals such as robots.txt, TDM-Reservation headers, or
+       tdmrep.json), as against all Prohibited Entities and any use
+       with Prohibited Tooling.
+
+   (f) No Conduit or Output Laundering; Public Hosting Safe Harbor. No
+       licensee may sublicense, transfer, sell, or knowingly supply
+       Covered Material to a Prohibited Entity or into Prohibited
+       Tooling. Subject to Section 3(b), no license is granted to copy,
+       merge, publish, or distribute any Covered Material, modification,
+       or patch generated from Covered Material using Prohibited
+       Tooling or while excluded under Section 2.
+
+       Merely hosting or mirroring Covered Material on a public
+       repository, package registry, or website accessible to the
+       general public does not violate Section 2(f), provided the
+       licensee does not intentionally direct, submit, or purport to
+       license Covered Material to a Prohibited Entity or Prohibited
+       Tooling. Section 2(c)(iii) still applies.
+
+3. NOTICE, FLOW-DOWN, TERMINATION, AND SEVERABILITY.
+
+   (a) Notice and Flow-Down. The above copyright notice, license header,
+       permission grant, and Sections 1 through 4 must be retained in
+       all copies or substantial portions of Covered Material (or in
+       accompanying documentation for compiled binaries, datasets, or
+       model weights). All Covered Material, including every
+       redistribution and sublicense, must remain subject to Sections 1
+       through 4. Any purported license, sublicense, or waiver that
+       omits or weakens Sections 1 through 4, or purports to grant
+       rights to a Prohibited Entity or for a Prohibited Use, is void.
+
+   (b) Termination and Cure. The duties and deadlines below start on
+       discovery of the relevant facts or receipt of written notice
+       of those facts from the copyright holder, whichever comes first.
+
+       Immediately stop deliberate prohibited actions, including new
+       submissions of Covered Material to Prohibited Tooling. Stop
+       affected automated processing and distribution, including
+       scheduled jobs, as soon as reasonably practicable. These rules
+       also apply to incidents in (i) and (ii). The 30-day period
+       does not authorize new submissions or other deliberate use of
+       Prohibited Tooling on Covered Material.
+
+       (i)   Silent forwarding. If a third-party provider routes Covered
+             Material to any model, product, application, API, endpoint,
+             or service in Section 2(b)(i) or (ii) without the
+             licensee's knowledge or knowing configuration, that
+             forwarding and any unwitting copying, use, modification, or
+             distribution of its outputs do not breach this license.
+             Under the stop rules above, disable the route or stop
+             sending Covered Material to the provider until the route
+             is disabled. Stop using and distributing affected outputs
+             under the same rules. Complete (iii) within 30 days.
+
+       (ii)  Downstream recipients. An otherwise compliant recipient
+             who unknowingly receives a contribution generated using
+             Prohibited Tooling or otherwise prohibited by Section 2(f)
+             retains its rights despite prior unwitting copying, use,
+             modification, or distribution. Stop using and distributing
+             affected versions under the stop rules above, except to
+             remove or replace the contribution. Within 30 days,
+             remove or replace it, or delete and discontinue the
+             affected versions. Unaffected and corrected versions may
+             be used and distributed throughout that period.
+
+       (iii) Cleanup. Delete all copies, contexts, and outputs in the
+             licensee's possession or control involved in or resulting
+             from the prohibited activity or silent forwarding. This
+             includes copies sent to Prohibited Tooling and outputs it
+             generated in that incident. Where feasible, request
+             deletion of those items from third-party services holding
+             them. The licensee may keep unaffected materials,
+             including original copies. For a breach limited to missing
+             notices under Section 3(a), restore the required notices.
+             No deletion is required.
+
+       (iv)  Termination. A breach of Section 2 or 3(a) automatically
+             terminates the breaching party's rights without affecting
+             compliant downstream recipients. For incidents in (i) or
+             (ii), rights continue only while the licensee meets the
+             applicable stop rules and completes remediation within
+             30 days. Failure to stop when required terminates rights
+             at that time, even if cleanup finishes within 30 days.
+             Missing the remediation deadline terminates rights at
+             that deadline. Neither failure has an additional cure
+             period.
+
+       (v)   Reinstatement. For other unintentional breaches, an
+             Eligible Licensee who meets the stop rules above regains
+             rights for future compliant use upon remedying ongoing
+             noncompliance and completing (iii) within 30 days.
+             Willful or repeated breaches have no cure right.
+
+       (vi)  Exclusions. Entities in Section 2(a)(i), (ii), and (iv)
+             have no license or cure right. No cure grants rights for
+             activities excluded under Section 2(a)(iii) or (v). An
+             unintentional, non-repeated breach confined to such an
+             activity does not terminate rights for unrelated compliant
+             projects, provided the licensee meets the stop rules above
+             and completes (iii) within 30 days.
+
+   (c) Severability and Non-Waiver. If any part of this license is held
+       invalid or unenforceable in a jurisdiction, that part shall be
+       narrowed only to the minimum extent required to be enforceable,
+       all remaining provisions stay in full effect, and no license is
+       implied to any Prohibited Entity or for any Prohibited Use.
+       Failure to enforce any term is not a waiver of future
+       enforcement.
+
+4. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   WORK OR THE USE OR OTHER DEALINGS IN THE WORK.
