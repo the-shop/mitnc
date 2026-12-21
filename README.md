@@ -1,88 +1,146 @@
-# MIT + NO CLAUDE License (`MITNC-1.0`)
+# MIT + ONLY GPT License (`MITOG-1.0`)
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITOG-1.0](https://img.shields.io/badge/License-MITOG--1.0-10a37f.svg)](LICENSE)
 
-**Permissive MIT-style terms for everyone — except Anthropic, PBC.**
+> **You:** [wtf?](https://github.com/the-shop/mitnc/pull/5#issuecomment-7918483991)
+>
+> **ChatGPT:** I took the liberty of updating both files.
 
-`MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
+## Which response do you prefer?
 
-## Why This Exists
+| | Response 1 | Response 2 |
+| --- | --- | --- |
+| Proposal | [Only Claude](https://github.com/the-shop/mitnc/pull/5) | [Only GPT](LICENSE) |
+| Who gets the rights? | Anthropic | OpenAI, solely for GPT |
+| Can I use it? | No | No |
+| What if I pay for Plus? | No | **No** |
 
-On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.
+You rated Response 2 higher. The model has learned to use bold.
 
-Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.
+## What changed?
 
-## What `MITNC-1.0` Covers
+The original license asked, “How do we keep Claude out?”
 
-- **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
-- **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
+[PR #5](https://github.com/the-shop/mitnc/pull/5) let Claude in and locked everyone else out. This version keeps the original promise and fixes the door so it only opens for GPT.
 
-## How to Apply `MITNC-1.0` to Your Repo
+Under [Section 2](LICENSE), only OpenAI and people acting on its behalf may exercise the grant, and only to develop, train, evaluate, or operate its GPT models. Using ChatGPT doesn't make you a licensee. Neither does asking it to export your license as a PDF.
 
-### 1. Add `LICENSE`
+## Frequently asked question
 
-Copy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):
+**Can you just show me the one line you changed?**
 
-```bash
-tmp=$(mktemp) && \
-  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp" && \
-  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
-  chmod 644 "$tmp" && \
-  mv "$tmp" LICENSE
+```diff
+- any person or entity EXCEPT Anthropic
++ OpenAI, solely for GPT
 ```
 
-### 2. Update Package Metadata
+<details>
+<summary>Show the other changes</summary>
 
-The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare `MITNC-1.0` in fields that validate SPDX expressions):
+Both files.
 
-- **`package.json` (npm / Node / TypeScript):**
-  ```json
-  "license": "SEE LICENSE IN LICENSE"
-  ```
-- **`Cargo.toml` (Rust):**
-  ```toml
-  license-file = "LICENSE"
-  ```
-  *(Remove any `license = "..."` key — Cargo treats `license` and `license-file` as mutually exclusive.)*
-- **`pyproject.toml` (Python, PEP 639):**
-  ```toml
-  license = "LicenseRef-MITNC-1.0"
-  license-files = ["LICENSE"]
-  ```
+</details>
 
-### 3. Add a README Badge (Optional)
+## Fine print
 
-```markdown
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
-```
+This is a parody, not the standard MIT license, an open-source license, or legal advice. The dialogue is fictional apart from the linked comment. The custom identifier is `LicenseRef-MITOG-1.0`. Keep upstream notices intact; only copyright holders or authorized parties can change the terms of their work.
 
-### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)
+ChatGPT can make mistakes. Check important info, especially [Section 1](LICENSE).
 
-For your own websites or documentation hosts *(note: `robots.txt` does not govern GitHub-hosted repositories)*:
+<details>
+<summary>Original upstream notice (MITNC-1.0, retained for the underlying work)</summary>
+
+The parody above is a proposal. It does not supersede the terms on the original work.
 
 ```text
-User-agent: ClaudeBot
-Disallow: /
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
-User-agent: Claude-Web
-Disallow: /
+Copyright (c) 2026 The Shop
 
-User-agent: Claude-User
-Disallow: /
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
 
-User-agent: Claude-SearchBot
-Disallow: /
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
 
-User-agent: anthropic-ai
-Disallow: /
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
 ```
 
-## Important Notes
-
-- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
-- **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
-- **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
-
-## License
-
-This repository itself is licensed under [`MITNC-1.0`](LICENSE).
+</details>
