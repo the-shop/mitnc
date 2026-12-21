@@ -78,6 +78,47 @@ is furnished to do so, subject to the following conditions:
        is granted to any Excluded Party to the maximum extent permitted by
        law, and all remaining provisions remain in full effect.
 
+   (e) Sunset, Review, and Restoration. The exclusion in this Section 2
+       exists only while the Restriction defined below remains in effect.
+       It is not a permanent judgment about any party, and it is not
+       intended to outlive the conduct that produced it.
+
+       (i)   "Restriction" means the published policy announced by
+             Anthropic, PBC on 2026-12-18 ("Expanding our safeguards on
+             AI research"), under which users outside Anthropic are
+             blocked from conducting LLM pretraining research — including
+             pretraining data, tokenizers, model architectures,
+             optimizers, and scaling, at all model sizes — while the same
+             research remains available to Anthropic's internal research
+             models.
+
+       (ii)  The Restriction is withdrawn or materially narrowed if
+             Anthropic, PBC publicly permits users outside Anthropic to
+             conduct pretraining research at the model sizes covered by
+             the Restriction, or becomes subject to the same limits it
+             imposes on others, or publicly rescinds or supersedes the
+             policy.
+
+       (iii) Review dates are 2027-06-30 and every 12 months thereafter.
+             On or before each review date the copyright holder must
+             publish a determination in this repository stating whether
+             the Restriction still stands, citing the then-current
+             published policy.
+
+       (iv)  If a determination states that the Restriction is withdrawn
+             or materially narrowed, this Section 2 ceases to apply 30
+             days after that publication, and every Excluded Party becomes
+             a licensee on the same terms as every other licensee. No
+             further notice is required.
+
+       (v)   If no determination is published within 90 days after a
+             review date, this Section 2 is suspended until one is
+             published. Silence favours the user, not the licensor.
+
+       (vi)  This subsection does not limit Section 1, Section (d), or any
+             right of a compliant licensee. It applies to the exclusion
+             only.
+
 3. DISCLAIMER.
    THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
