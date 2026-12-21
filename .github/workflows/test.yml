@@ -1,0 +1,21 @@
+name: test
+on: [push, pull_request]
+jobs:
+  bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck scripts/apply-mitnc.sh tests/test-apply.sh
+      - run: bash tests/test-apply.sh
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply-mitnc.ps1 matches apply-mitnc.sh byte for byte
+        shell: pwsh
+        run: |
+          $a = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP a)
+          $b = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP b)
+          ./scripts/apply-mitnc.ps1 -Holder 'Jane Doe' -Path $a -Year 2027
+          bash scripts/apply-mitnc.sh --year 2027 'Jane Doe' $b
+          if ((Get-FileHash $a/LICENSE).Hash -ne (Get-FileHash $b/LICENSE).Hash) { throw 'outputs differ' }

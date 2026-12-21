@@ -1,0 +1,11 @@
+# Block Anthropic crawlers on a self-hosted site or docs host.
+# (robots.txt does not govern GitHub-hosted repositories.)
+# Current agents: ClaudeBot (training), Claude-User (user-initiated fetches),
+# Claude-SearchBot (search). Claude-Web and anthropic-ai are legacy names.
+
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+Disallow: /
