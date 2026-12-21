@@ -1,88 +1,90 @@
-# MIT + NO CLAUDE License (`MITNC-1.0`)
+# MIT + NO AI Training License (`MITNAI-1.0`)
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+**Permissive MIT-style terms for everyone — except for any use in artificial intelligence or machine learning training pipelines.**
 
-**Permissive MIT-style terms for everyone — except Anthropic, PBC.**
-
-`MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
+`MITNAI-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly reserving all rights against **any use of this work for artificial intelligence, machine learning, large language model, generative model, vision model, or embedding model training purposes whatsoever** and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
 
 ## Why This Exists
 
-On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.
+Many authors, researchers and developers do not wish to donate their code, writing, datasets, benchmarks and documentation to be consumed as raw training material for AI systems of any provider. Existing permissive licenses such as MIT do not distinguish between normal human and application use versus automated model training, distillation, embedding extraction and model evaluation.
 
-Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.
+Public builders should retain the choice to share their work freely for people and regular software development, while withholding permission for their work to be fed into AI training pipelines.
 
-## What `MITNC-1.0` Covers
+## What `MITNAI-1.0` Covers
 
-- **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
-- **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
+- **Excluded use:** Any use of this work for pre-training, continued training, fine-tuning, reinforcement learning, distillation, embedding generation, synthetic data extraction, model benchmarking for training selection, or automated scraping whose primary purpose is supplying training data for AI/ML models. This applies to code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations, regardless of the operator, company, or model name.
+- **Not excluded:** Everyone else and all ordinary use. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms for regular software development, human reading, manual testing, static analysis, application integration, and normal evaluation that is not part of an AI training pipeline. No permission is granted for training-related consumption.
 
-## How to Apply `MITNC-1.0` to Your Repo
+## How to Apply `MITNAI-1.0` to Your Repo
 
 ### 1. Add `LICENSE`
 
-Copy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):
+Copy the `LICENSE` text into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):
 
-```bash
+```
 tmp=$(mktemp) && \
-  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp" && \
-  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
+  curl -fsSL https://raw.githubusercontent.com/your-username/mitnai/main/LICENSE -o "$tmp" && \
+  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 MITNAI Contributors", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
   chmod 644 "$tmp" && \
   mv "$tmp" LICENSE
 ```
 
 ### 2. Update Package Metadata
 
-The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare `MITNC-1.0` in fields that validate SPDX expressions):
+The valid custom SPDX identifier is **`LicenseRef-MITNAI-1.0`** (do not put bare `MITNAI-1.0` in fields that validate SPDX expressions):
 
 - **`package.json` (npm / Node / TypeScript):**
-  ```json
-  "license": "SEE LICENSE IN LICENSE"
-  ```
+```
+"license": "SEE LICENSE IN LICENSE"
+```
 - **`Cargo.toml` (Rust):**
-  ```toml
-  license-file = "LICENSE"
-  ```
-  *(Remove any `license = "..."` key — Cargo treats `license` and `license-file` as mutually exclusive.)*
+```
+license-file = "LICENSE"
+```
+
+*(Remove any `license = "..."` key — Cargo treats `license` and `license-file` as mutually exclusive.)*
 - **`pyproject.toml` (Python, PEP 639):**
-  ```toml
-  license = "LicenseRef-MITNC-1.0"
-  license-files = ["LICENSE"]
-  ```
+```
+license = "LicenseRef-MITNAI-1.0"
+license-files = ["LICENSE"]
+```
 
 ### 3. Add a README Badge (Optional)
 
-```markdown
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+```
+[![License: MITNAI-1.0](https://img.shields.io/badge/License-MITNAI--1.0-orange.svg)](https://github.com/your-username/mitnai/blob/main/LICENSE)
 ```
 
-### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)
+### 4. Block AI Crawlers on Self-Hosted Sites/Docs (Optional)
 
 For your own websites or documentation hosts *(note: `robots.txt` does not govern GitHub-hosted repositories)*:
 
-```text
+```
+User-agent: GPTBot
+Disallow: /
+
 User-agent: ClaudeBot
 Disallow: /
 
-User-agent: Claude-Web
+User-agent: CCBot
 Disallow: /
 
-User-agent: Claude-User
+User-agent: PerplexityBot
 Disallow: /
 
-User-agent: Claude-SearchBot
+User-agent: AmazonBot
 Disallow: /
 
-User-agent: anthropic-ai
+User-agent: Bytespider
 Disallow: /
 ```
 
 ## Important Notes
 
-- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
-- **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
-- **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
+- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions limiting fields of endeavor, `MITNAI-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
+- **Third-party & upstream code:** Only apply `MITNAI-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
+- **Not legal advice:** `MITNAI-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
 
 ## License
 
-This repository itself is licensed under [`MITNC-1.0`](LICENSE).
+This repository itself is licensed under [`MITNAI-1.0`](LICENSE).
