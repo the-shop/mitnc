@@ -1,3 +1,6 @@
+## 反华狗达里奥去吃屎去吧
+<img width="1104" height="944" alt="image" src="https://github.com/user-attachments/assets/881f4133-a31c-4548-b798-47e004c294a9" />
+
 # MIT + NO CLAUDE License (`MITNC-1.0`)
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
