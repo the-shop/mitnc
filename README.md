@@ -1,6 +1,7 @@
 # MIT + NO CLAUDE License (`MITNC-1.0`)
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
 **Permissive MIT-style terms for everyone — except Anthropic, PBC.**
 
@@ -54,6 +55,12 @@ The valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare 
 
 ```markdown
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+```
+
+A project under `MITNC-1.0` can also carry the [declauded](https://github.com/delip/declauded) badge, which marks projects that have banned Anthropic or that offer an off-ramp from Claude:
+
+```markdown
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 ```
 
 ### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)
