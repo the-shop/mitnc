@@ -21,14 +21,65 @@ Public builders should not have to donate code, research, benchmarks, or prose t
 
 ### 1. Add `LICENSE`
 
-Copy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):
+Run this from the root of your repository. It requires Bash, curl, and Python 3, and writes a UTF-8 `LICENSE`. It has been tested only on macOS (Bash 3.2 and Python 3.9); native Windows (cmd/PowerShell) is not supported, and Linux, Git Bash, and WSL have not been tested.
+
+The command downloads the MITNC-1.0 `LICENSE` from the fixed commit `c60939f0d38bcd3368c16680de33d2cf96adb87a`, verifies the SPDX identifier and that the upstream copyright line appears exactly once, then replaces only that line with the copyright holder you enter. It refuses to start if `LICENSE` already exists (including a dangling symlink), and its final atomic hard link will not replace a `LICENSE` that appears while the command is running. Enter the holder as a single line of plain text: quotes, `$`, backslashes, and backticks are safe because the value is never evaluated by the shell. Leading and trailing whitespace is trimmed; empty and `YOUR NAME` values are rejected. Normal failures remove the temporary file; a forcibly killed process (for example, `SIGKILL`) may leave a hidden `.mitnc-license.*` file behind.
 
 ```bash
-tmp=$(mktemp) && \
-  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp" && \
-  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
-  chmod 644 "$tmp" && \
-  mv "$tmp" LICENSE
+(
+  set -eu
+  if [ -e LICENSE ] || [ -L LICENSE ]; then
+    echo "LICENSE already exists; move it aside before running this command." >&2
+    exit 1
+  fi
+
+  printf 'Copyright holder: '
+  if ! IFS= read -r holder; then
+    echo "No copyright holder provided; aborting." >&2
+    exit 1
+  fi
+
+  tmp="$(mktemp ./.mitnc-license.XXXXXX)"
+  trap 'rm -f "$tmp"' EXIT
+
+  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE -o "$tmp"
+
+  python3 - "$tmp" 3<<<"$holder" <<'PY'
+import os
+import pathlib
+import sys
+
+try:
+    holder = os.fdopen(3, "rb").read().decode("utf-8")
+except UnicodeDecodeError:
+    raise SystemExit("The copyright holder must be valid UTF-8.")
+if holder.endswith("\n"):
+    holder = holder[:-1]
+if "\n" in holder or "\r" in holder:
+    raise SystemExit("The copyright holder must fit on one line.")
+holder = holder.strip()
+if not holder or holder == "YOUR NAME":
+    raise SystemExit("Enter your copyright holder; YOUR NAME and empty values are not allowed.")
+
+path = pathlib.Path(sys.argv[1])
+data = path.read_bytes()
+if b"SPDX-License-Identifier: LicenseRef-MITNC-1.0" not in data:
+    raise SystemExit("Downloaded template is not MITNC-1.0; no LICENSE was written.")
+notice = b"Copyright (c) 2026 The Shop"
+if data.count(notice) != 1:
+    raise SystemExit("Expected exactly one upstream copyright line; no LICENSE was written.")
+new_notice = f"Copyright (c) 2026 {holder}".encode("utf-8")
+path.write_bytes(data.replace(notice, new_notice, 1))
+PY
+
+  chmod 644 "$tmp"
+  if ! ln "$tmp" LICENSE; then
+    echo "Could not create LICENSE (does it already exist?); no existing file was replaced." >&2
+    exit 1
+  fi
+  rm -f "$tmp"
+  trap - EXIT
+)
 ```
 
 ### 2. Update Package Metadata
