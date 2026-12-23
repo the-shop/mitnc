@@ -77,10 +77,27 @@ User-agent: anthropic-ai
 Disallow: /
 ```
 
+### 5. Record Agent Usage (Optional)
+
+Add an append-only `ATTEST.log` plus a small `Stop` hook so an agent that honors project settings leaves a one-line record when it works in your repository:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node tools/attest.js" }] }
+    ]
+  }
+}
+```
+
+Format, the zero-dependency script, the instruction-only fallback, and the explicit limits are in [`ATTEST.md`](ATTEST.md).
+
 ## Important Notes
 
 - **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
 - **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
+- **Attestation is informational, not evidence:** The optional `ATTEST.log` described in [`ATTEST.md`](ATTEST.md) is written by the agent reading the work, so it can be disabled or forged. It does not observe crawlers or training pipelines and does not modify the License.
 - **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
 
 ## License
