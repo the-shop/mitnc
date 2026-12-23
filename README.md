@@ -17,6 +17,8 @@ Public builders should not have to donate code, research, benchmarks, or prose t
 - **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
 - **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
 
+See [Community Adoption & Examples](examples/INDEX.md) to compare published licenses or add your project.
+
 ## How to Apply `MITNC-1.0` to Your Repo
 
 ### 1. Add `LICENSE`
