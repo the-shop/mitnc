@@ -17,6 +17,33 @@ Public builders should not have to donate code, research, benchmarks, or prose t
 - **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
 - **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
 
+## Available `-NC` Companion Variants
+
+`NC` means **No Claude**, not non-commercial. `MITNC-1.0` remains the repository's default license in [`LICENSE`](LICENSE). The following opt-in templates adapt the same Anthropic/Claude exclusion and independent-user safe harbor to widely used permissive licenses:
+
+| Template | Base license | SPDX identifier | Notes |
+| --- | --- | --- | --- |
+| [`ISCNC-1.0.txt`](variants/ISCNC-1.0.txt) | ISC | `LicenseRef-ISCNC-1.0` | ISC-style permissive terms |
+| [`BSD2NC-1.0.txt`](variants/BSD2NC-1.0.txt) | BSD 2-Clause | `LicenseRef-BSD2NC-1.0` | BSD 2-Clause notice and disclaimer |
+| [`BSD3NC-1.0.txt`](variants/BSD3NC-1.0.txt) | BSD 3-Clause | `LicenseRef-BSD3NC-1.0` | Includes the non-endorsement clause |
+| [`ZlibNC-1.0.txt`](variants/ZlibNC-1.0.txt) | zlib | `LicenseRef-ZlibNC-1.0` | Preserves the zlib attribution and altered-source rules |
+| [`BoostNC-1.0.txt`](variants/BoostNC-1.0.txt) | Boost Software License 1.0 | `LicenseRef-BoostNC-1.0` | Preserves the Boost notice and disclaimer |
+| [`PatentNC-1.0.txt`](variants/PatentNC-1.0.txt) | Apache-style copyright and patent grant | `LicenseRef-PatentNC-1.0` | A new license inspired by the Apache 2.0 terms; it is not the Apache License and does not use the Apache name |
+
+Each template is an independent, source-available license. It is not an OSI-approved version of the base license, and its `LicenseRef-...` identifier must not be replaced with the original base license's SPDX identifier. Copyleft variants such as GPL, LGPL, MPL, and EPL require separate compatibility review and are not silently represented by these permissive templates.
+
+All templates retain Section 2's independent-user safe harbor: using the Work with a person's or organization's chosen tools for a non-Anthropic purpose does not itself grant Anthropic any right to the Work. The templates do not change the root `LICENSE` or retroactively alter existing MITNC-1.0 adopters.
+
+## How to Apply a Companion Variant
+
+1. Choose the template that matches the base license you are entitled to adapt, and copy it to your project's `LICENSE` file.
+2. Replace `<year>` and `<copyright holder>` with the copyright information for the work you own or are authorized to relicense.
+3. Keep the complete notice, Section 2, and the applicable base-license conditions in the distributed copy.
+4. Use the custom `LicenseRef-...` identifier printed in that template. Do not apply a companion variant to third-party code unless you have permission to relicense it.
+5. For `PatentNC-1.0`, do not describe the result as the Apache License or use Apache trademarks. It is a separate source-available license inspired by Apache-style copyright and patent terms.
+
+The MITNC-1.0 adoption instructions below remain unchanged for projects using the root MIT-style template.
+
 ## How to Apply `MITNC-1.0` to Your Repo
 
 ### 1. Add `LICENSE`
