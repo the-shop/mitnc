@@ -21,11 +21,11 @@ Public builders should not have to donate code, research, benchmarks, or prose t
 
 ### 1. Add `LICENSE`
 
-Copy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):
+Copy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line. The command below pins the download to the reviewed upstream commit `c60939f0d38bcd3368c16680de33d2cf96adb87a`, so the licence text cannot silently change when the upstream default branch moves. Update the commit hash deliberately when adopting a newer version. It also uses a temporary file so a failed download never truncates an existing `LICENSE`:
 
 ```bash
 tmp=$(mktemp) && \
-  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o "$tmp" && \
+  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE -o "$tmp" && \
   python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace("Copyright (c) 2026 The Shop", f"Copyright (c) 2026 {sys.argv[2]}", 1))' "$tmp" "YOUR NAME" && \
   chmod 644 "$tmp" && \
   mv "$tmp" LICENSE
