@@ -1,0 +1,9 @@
+[package]
+name = "mitnc"
+version = "1.0.0"
+edition = "2021"
+description = "MIT + NO CLAUDE License, now with a type system"
+license-file = "LICENSE"
+repository = "https://github.com/the-shop/mitnc"
+
+[dependencies]

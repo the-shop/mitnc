@@ -17,6 +17,38 @@ Public builders should not have to donate code, research, benchmarks, or prose t
 - **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
 - **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
 
+## Now Written in Rust
+
+The original architecture stored the entire license in an untyped text file. MITNC-1.0 now supports exhaustive pattern matching, typed errors, zero dependencies, and zero `unsafe` blocks. The legal text is available through the legacy plain-text ABI.
+
+```bash
+cargo run --quiet
+cargo run --quiet -- --copyright "2026 YOUR NAME"
+cargo test
+```
+
+Permission is hereby granted, subject to `Result`.
+
+```rust
+use mitnc::policy::{Condition, LicenseError, Party, Request, RightsStatus, Transfer};
+
+let request = Request {
+    party: Party::Independent,
+    status: RightsStatus::Active,
+    notice: Condition::Satisfied,
+    flow_down: Condition::Satisfied,
+    transfer: Transfer::None,
+};
+
+assert_eq!(request.evaluate(), Ok(()));
+assert_eq!(
+    Request { party: Party::Anthropic, ..request }.evaluate(),
+    Err(LicenseError::ExcludedParty),
+);
+```
+
+The policy API evaluates caller-supplied facts from Sections 1 and 2. For the complete license, call `mitnc::render` or read [`LICENSE`](LICENSE).
+
 ## How to Apply `MITNC-1.0` to Your Repo
 
 ### 1. Add `LICENSE`
