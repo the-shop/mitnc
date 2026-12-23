@@ -77,6 +77,21 @@ User-agent: anthropic-ai
 Disallow: /
 ```
 
+### 5. Automated CLI, Bulk PRs & CI Guard (Community)
+
+[`no-claude/guard`](https://github.com/no-claude/guard) (zero-dependency CLI [`no-anthropic`](https://www.npmjs.com/package/no-anthropic) + GitHub Action) automates Steps 1–4 across Node/pnpm, Rust/Cargo workspaces, Python (`pyproject.toml`), and Hugging Face cards — with a pre-flight `git shortlog` contributor & GPL check so you don't accidentally relicense multi-contributor repos without permission:
+
+```bash
+# Apply MITNC-1.0 + package metadata + badge + robots.txt/TDM opt-out
+npx no-anthropic --mode strict --author "YOUR NAME"
+
+# Or block Anthropic crawlers, live CIDR IPs, & Claude Code without changing LICENSE
+npx no-anthropic --mode soft
+
+# Open shield PRs across multiple GitHub repositories in bulk
+npx no-anthropic batch
+```
+
 ## Important Notes
 
 - **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
