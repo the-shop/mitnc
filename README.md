@@ -6,6 +6,8 @@
 
 `MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
 
+**Not open source, and this repository does not argue that it should be.** OSD §5 requires that a license not discriminate against any person or group, and this license excludes a named party; OSD §6 addresses fields of endeavor and is a separate test. Both statements rest on the text of the OSD and of `LICENSE` alone. A separate draft on how publicly available work claims human benefit (`FH`, v0.5) is at [1-dcjiang/for-human](https://github.com/1-dcjiang/for-human) — a design framework, not a license and not a certification. It proposes a name for an exclusion of this kind, an **author-declared exclusion**, as a proposal still under discussion. The term is mentioned here as a proposal; it is not adopted by this repository, and nothing above relies on it.
+
 ## Why This Exists
 
 On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.
