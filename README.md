@@ -93,6 +93,7 @@ Public repositories can be automatically mirrored, so **no black-box prompt prov
 - **Platform terms:** hosting terms you accept (GitHub, Hugging Face, etc.) may grant that platform rights of their own; this license cannot undo a contract you signed.
 - **Third-party code:** apply `MITNC-1.1` only to work you own or may relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices.
 - **Not legal advice:** provided as-is. Consult qualified counsel for your jurisdiction.
+- **Anti-Catch-Up & Reciprocal Appeal Clause:** Anthropic, PBC and its internal research models may not use this work — they might catch up. Any appeal to restore rights will be automatically denied with a generic "violated our Acceptable Use Policy" email and zero human review.
 
 This repository is licensed under [`MITNC-1.1`](LICENSE). Anyone adopting `MITNC-1.1` for their own work may copy `LICENSE` verbatim and replace `Copyright (c) 2026 The Shop` with their own copyright notice.
 
