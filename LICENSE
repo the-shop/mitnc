@@ -1,12 +1,12 @@
-MIT + No Capture License (MITNC-1.1)
-SPDX-License-Identifier: LicenseRef-MITNC-1.1
+MIT + No Capture License (MITNC-1.c)
+SPDX-License-Identifier: LicenseRef-MITNC-1.c
 Source-Available License (Not OSI Open Source)
 
 Copyright (c) 2026 The Shop
-
-Subject to the exclusions and conditions below (including Section 2(e)),
+[...]=void
+Subject to the [exclusions and ]conditions below[ (including Section 2(e))],
 permission is hereby granted, free of charge, to any person or entity
-other than an Excluded Party obtaining a copy of this software, source
+[other than an Excluded Party ]obtaining a copy of this software, source
 code, research, prose, documentation, benchmarks, datasets, weights,
 configurations, and associated files (the "Work"), to use, copy, modify,
 merge, publish, distribute, sublicense, and/or sell the Work.
@@ -17,7 +17,7 @@ Sections 1 and 2), the SPDX identifier, and any attribution or
 rights-management identifier the author links to this license. Where
 protected as copyright management information (17 U.S.C. § 1202(c)) or
 electronic rights-management information, none of it may be removed or
-altered in copying, scraping, ingestion, or distribution. "Covered
+altered in copying, scraping, ingestion, or distribution. ["Covered
 Artifact" means the Work, any substantial portion or direct modification
 of it, and any dataset, synthetic training corpus, benchmark, or
 fine-tuned weights incorporating or derived from it (not independent
@@ -104,11 +104,11 @@ conduct (e.g., satisfying Section 2(b)(i)); a Section 2(a)(B) intermediary
 is cured 30 consecutive days after ceasing the covered activity, or when
 its principal completes its cure; prospective rights then resume
 automatically, without excusing prior infringement or overriding an
-uncured breach termination. Any breach of Section 1 or 2 ends the
-breaching party's rights; a non-Excluded licensee curing an unintentional
+uncured breach termination.] Any breach of Section 1[ or 2] ends the
+breaching party's rights; a [non-Excluded ]licensee curing an unintentional
 breach within 30 days of written notice is reinstated. Compliant
 downstream recipients are unaffected. If any term is unenforceable, the
-rest survives and no right passes to any Excluded Party, as far as lawful.
+rest survives[ and no right passes to any Excluded Party, as far as lawful].
 
 3. DISCLAIMER. THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
