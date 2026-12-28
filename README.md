@@ -11,6 +11,35 @@
 
 `MITNC-1.0` ("No Claude") excluded one named company for one announcement. `MITNC-1.1` replaces the name with a timeless, conduct-based rule: any lab that trains on public knowledge and then cripples public research while keeping its own models free, or VIP-gates frontier models to a hand-picked few, loses the license. Stop the conduct, and 30 days later the rights come back.
 
+## Community Adoption
+
+<a href="https://mitncpulse.dev/#all-time">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://mitncpulse.dev/badges/all-time.svg">
+    <img src="https://mitncpulse.dev/badges/all-time-light.svg" alt="All-time MITNC repository adopters" height="24">
+  </picture>
+</a>
+<a href="https://mitncpulse.dev/#migrated">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://mitncpulse.dev/badges/migrated.svg">
+    <img src="https://mitncpulse.dev/badges/migrated-light.svg" alt="Repositories that migrated to MITNC" height="24">
+  </picture>
+</a>
+<a href="https://mitncpulse.dev/#last-day">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://mitncpulse.dev/badges/adoptions-24h.svg">
+    <img src="https://mitncpulse.dev/badges/adoptions-24h-light.svg" alt="Adoptions in the past 24 hours" height="24">
+  </picture>
+</a>
+<a href="https://mitncpulse.dev/#rankings?by=owners">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://mitncpulse.dev/badges/owners.svg">
+    <img src="https://mitncpulse.dev/badges/owners-light.svg" alt="Distinct owners of active repositories" height="24">
+  </picture>
+</a>
+
+[MITNC Pulse](https://github.com/nagisanzenin/mitnc-pulse#adoption-badges) independently tracks public GitHub repositories using MITNC-1.0 or MITNC-1.1. Coverage is partial and excludes forks. All-time counts include projects that later left MITNC. The 24-hour count uses adoption commit times. Version upgrades do not count as new adoptions.
+
 ## Who Is Excluded vs. Unaffected
 
 **Excluded** — an entity whose **Controlled Group** (parents, subsidiaries, sister companies, predecessors, assignees, joint ventures, funded proxies) trains or commissions a general-purpose AI model on publicly available third-party works **and**, for that model or its family or successor lineage, does either:
