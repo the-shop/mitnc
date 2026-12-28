@@ -75,6 +75,15 @@ SPDX-License-Identifier: LicenseRef-MITNC-1.1
 Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 ```
 
+**Automated CLI & multi-repo tooling (community):** [`no-claude/guard`](https://github.com/no-claude/guard) (zero-dependency CLI [`no-anthropic`](https://www.npmjs.com/package/no-anthropic) + GitHub Action) automates applying `MITNC-1.1` (or frozen `MITNC-1.0`) across npm/pnpm workspaces, Cargo workspaces, PEP 639 `pyproject.toml`, Hugging Face YAML cards, and OCI `Dockerfile` labels — with a pre-flight `git shortlog` multi-contributor & GPL check and safe history scrubbing (`scrub-history`):
+
+```bash
+# Apply MITNC-1.1 + package metadata + badge (or --license-version 1.0)
+npx no-anthropic --mode strict --author "YOUR NAME"
+
+# Open shield PRs across multiple GitHub repos (auto-downgrades multi-contributor/GPL repos)
+npx no-anthropic batch
+```
 ## Optional Exposure & Status Checks (Zero Tooling)
 
 Public repositories can be automatically mirrored, so **no black-box prompt proves crawl path or post-exclusion timing (§ 2(e))**. **Mirrors are not a loophole** — `MITNC-1.1` binds every redistributed Covered Artifact (§ 1), and mirroring grants Excluded Parties no rights under this license (§ 2(c)).
