@@ -18,7 +18,22 @@ Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 For self-hosted websites, documentation portals, registries, or file releases, pair `LICENSE` with machine-readable Text and Data Mining (TDM) opt-out signals (relevant to EU Directive 2019/790 Art. 4(3) and EU AI Act Art. 53(1)(c)):
 
 1. Serve [`templates/tdmrep.json`](../templates/tdmrep.json) at `https://<your-domain>/.well-known/tdmrep.json` (an opt-out manifest following the W3C Community Group [TDMRep specification](https://www.w3.org/2022/tdmrep/); optional `tdm-policy` may point to a human-readable HTML policy page such as your license page or a machine-readable ODRL JSON/JSON-LD policy — TDMRep §5.2 does not recognize raw `text/plain` URLs as policies).
-2. Emit the HTTP response header `TDM-Reservation: 1` on self-hosted HTML, raw files, and API downloads.
+2. Emit the HTTP response header `TDM-Reservation: 1` on self-hosted HTML, raw files, and API downloads. Common zero-dependency examples:
+
+   - **Nginx** (inside `server { ... }`; Nginx does not inherit parent `add_header` directives into any child `location` block that sets its own `add_header`, so repeat it there if needed):
+     ```nginx
+     add_header TDM-Reservation "1" always;
+     ```
+   - **Caddy** (inside your site block):
+     ```caddyfile
+     header TDM-Reservation "1"
+     ```
+   - **Apache** (requires `mod_headers`, inside `<VirtualHost>` or `.htaccess`):
+     ```apache
+     Header always set TDM-Reservation "1"
+     ```
+   - **Cloudflare** (Rules → Transform Rules → Modify Response Header): add a static response header named `TDM-Reservation` with value `1` for the paths you want covered.
+
 3. **Verify live deployment** rather than only committing the file to Git:
 
 ```bash
